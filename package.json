@@ -1,0 +1,82 @@
+{
+  "name": "cursor-ide-clone",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "description": "A pixel-perfect clone of Cursor IDE UI",
+  "author": "Antigravity",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:electron": "tsc -b && vite build && electron-builder",
+    "preview": "vite preview",
+    "electron:dev": "vite build && electron .",
+    "selftest:tools": "node scripts/selftest-agent-tools.mjs",
+    "selftest:e2e": "node scripts/selftest-agent-e2e.mjs",
+    "selftest:electron": "node scripts/selftest-electron-smoke.mjs"
+  },
+  "dependencies": {
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "@vscode/ripgrep": "^1.17.0",
+    "glob": "^13.0.3",
+    "lucide-react": "^0.564.0",
+    "openai": "^6.22.0",
+    "pdf-parse": "^1.1.1",
+    "react": "^19.2.0",
+    "react-diff-viewer-continued": "^4.1.2",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "react-syntax-highlighter": "^16.1.0",
+    "rehype-raw": "^7.0.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "autoprefixer": "^10.4.24",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vite": "^7.3.1"
+  },
+  "build": {
+    "asarUnpack": [
+      "node_modules/@vscode/ripgrep/bin/**"
+    ],
+    "appId": "com.cursor.clone",
+    "productName": "Cursor IDE Clone",
+    "directories": {
+      "output": "release"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      "electron/resources/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    }
+  }
+}

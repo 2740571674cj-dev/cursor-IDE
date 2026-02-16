@@ -1,0 +1,24 @@
+directories:
+  output: release
+  buildResources: build
+asarUnpack:
+  - node_modules/@vscode/ripgrep/bin/**
+appId: com.cursor.clone
+productName: Cursor IDE Clone
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+files:
+  - filter:
+      - dist/**/*
+      - electron/**/*
+      - package.json
+extraResources:
+  - filter:
+      - electron/resources/**
+win:
+  target: nsis
+  signAndEditExecutable: false
+electronVersion: 34.5.8

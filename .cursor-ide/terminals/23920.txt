@@ -1,0 +1,12 @@
+---
+pid: 23920
+cwd: D:\cursor IDE
+last_command: node -e "console.log('Short')"
+running_for_seconds: 0
+---
+Short
+
+---
+exit_code: 0
+elapsed_ms: 47
+---

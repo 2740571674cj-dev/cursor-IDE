@@ -1,0 +1,12 @@
+---
+pid: 10604
+cwd: D:\cursor IDE
+last_command: node -e "setTimeout(console.log, 3000, 'Done')"
+running_for_seconds: 0
+---
+Done
+
+---
+exit_code: 0
+elapsed_ms: 3058
+---
